@@ -1,0 +1,438 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ameliyat Sonrası Beslenme Rehberi – Op. Dr. Mehtap Özkahraman</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Geist:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-dark: #0D0F13;
+    --bg-mid: #13161C;
+    --bg-light: #FAFAF8;
+    --bg-warm: #F4F1EC;
+    --gold: #C9A882;
+    --gold-light: #DFC4A1;
+    --text-light: #F5F3EF;
+    --text-muted: #8A8880;
+    --text-dark: #1A1A1A;
+    --border: rgba(201,168,130,0.18);
+    --ff-display: 'Cormorant Garamond', serif;
+    --ff-body: 'Geist', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--ff-body); background: var(--bg-dark); color: var(--text-light); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px; height: 76px;
+    background: rgba(13,15,19,0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    font-family: var(--ff-display); font-size: 1.05rem; font-weight: 500;
+    letter-spacing: 0.08em; color: var(--text-light); text-decoration: none;
+    display: flex; flex-direction: row; gap: 16px; align-items: center;
+  }
+  .nav-logo img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+  }
+  .nav-logo span { font-family: var(--ff-body); font-size: 0.6rem; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+  .nav-links a {
+    font-family: var(--ff-body); font-size: 0.78rem; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none; transition: color 0.25s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 9px 22px;
+    font-family: var(--ff-body); font-size: 0.72rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; transition: background 0.25s, color 0.25s;
+  }
+  .nav-cta:hover { background: var(--gold); color: #0D0F13; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--text-light); transition: 0.3s; }
+
+  section { position: relative; }
+  .section-eyebrow {
+    font-family: var(--ff-body); font-size: 0.66rem; font-weight: 400;
+    letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+
+  #blog-article {
+    background: var(--bg-warm);
+    padding: 160px 60px 120px;
+    color: var(--text-dark);
+  }
+  .article-layout {
+    display: grid; grid-template-columns: 1fr 280px; gap: 80px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .article-breadcrumb {
+    font-size: 0.68rem; letter-spacing: 0.1em; color: #9A8F85;
+    margin-bottom: 32px; display: flex; align-items: center; gap: 8px;
+  }
+  .article-breadcrumb a { color: #8B6E4E; text-decoration: none; }
+  .article-breadcrumb a:hover { text-decoration: underline; }
+  .article-category {
+    font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: #8B6E4E; margin-bottom: 10px;
+  }
+  .article-title {
+    font-family: var(--ff-display); font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; line-height: 1.2; color: var(--text-dark);
+    margin-bottom: 20px;
+  }
+  .article-title em { font-style: italic; color: #8B6E4E; }
+  .article-info {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 0.74rem; color: #9A8F85; margin-bottom: 40px;
+  }
+  .article-info-divider { width: 1px; height: 14px; background: rgba(139,110,78,0.25); }
+  .article-hero-img {
+    width: 100%; aspect-ratio: 16/9;
+    margin-bottom: 48px;
+  }
+  .article-hero-img img {
+    width:100%;height:100%;object-fit:cover;
+  }
+  .article-body p {
+    font-size: 0.94rem; line-height: 1.9; font-weight: 300;
+    color: #3A3730; margin-bottom: 24px;
+  }
+  .article-body h3 {
+    font-family: var(--ff-display); font-size: 1.6rem; font-weight: 400;
+    color: var(--text-dark); margin-top: 48px; margin-bottom: 18px;
+  }
+  .article-body blockquote {
+    border-left: 2px solid #C9A882;
+    padding: 20px 28px; margin: 36px 0;
+    background: rgba(201,168,130,0.06);
+  }
+  .article-body blockquote p {
+    font-family: var(--ff-display); font-size: 1.15rem; font-style: italic;
+    color: #5A4F44; line-height: 1.7; margin-bottom: 0;
+  }
+  .article-body ul {
+    padding-left: 20px; margin-bottom: 24px;
+  }
+  .article-body ul li {
+    font-size: 0.92rem; line-height: 1.85; font-weight: 300;
+    color: #3A3730; margin-bottom: 8px;
+  }
+  .article-body ul li::marker { color: #C9A882; }
+
+  .sidebar { position: sticky; top: 100px; }
+  .sidebar-block {
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(139,110,78,0.12);
+  }
+  .sidebar-block:last-child { border-bottom: none; }
+  .sidebar-title {
+    font-family: var(--ff-display); font-size: 1.1rem; font-weight: 500;
+    color: var(--text-dark); margin-bottom: 20px;
+  }
+  .sidebar-link {
+    display: block; font-size: 0.82rem; font-weight: 300;
+    color: #6B5F52; text-decoration: none; padding: 8px 0;
+    transition: color 0.2s; border-bottom: 1px solid rgba(139,110,78,0.08);
+  }
+  .sidebar-link:hover { color: #8B6E4E; }
+  .sidebar-link .link-date {
+    display: block; font-size: 0.66rem; color: #9A8F85; margin-top: 2px;
+  }
+  .sidebar-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .sidebar-tag {
+    font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #6B5F52; border: 1px solid rgba(139,110,78,0.2);
+    padding: 6px 14px; text-decoration: none; transition: all 0.2s;
+  }
+  .sidebar-tag:hover { color: #8B6E4E; border-color: #8B6E4E; }
+  .sidebar-cta-box {
+    background: rgba(201,168,130,0.1);
+    padding: 28px 24px; text-align: center;
+  }
+  .sidebar-cta-box p {
+    font-family: var(--ff-display); font-size: 1rem; font-style: italic;
+    color: #5A4F44; line-height: 1.6; margin-bottom: 18px;
+  }
+  .sidebar-cta-btn {
+    display: inline-block;
+    background: #C9A882; color: #0D0F13;
+    padding: 12px 28px; font-family: var(--ff-body);
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.25s;
+  }
+  .sidebar-cta-btn:hover { background: var(--gold-light); }
+
+  footer {
+    background: var(--bg-dark);
+    border-top: 1px solid var(--border);
+    padding: 72px 60px 40px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand .nav-logo { font-size: 1.15rem; margin-bottom: 20px; display: inline-flex; }
+  .footer-brand p { font-size: 0.82rem; font-weight: 300; color: var(--text-muted); line-height: 1.75; max-width: 260px; }
+  .footer-col h4 {
+    font-family: var(--ff-body); font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { font-size: 0.82rem; font-weight: 300; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--text-light); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.72rem; font-weight: 300; color: var(--text-muted); }
+
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.22s; }
+  .reveal-delay-3 { transition-delay: 0.34s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    #blog-article { padding: 120px 24px 80px; }
+    .article-layout { grid-template-columns: 1fr; gap: 48px; }
+    .sidebar { position: static; }
+    footer { padding: 56px 24px 32px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo.jpeg" alt="Op. Dr. Mehtap Özkahraman Logosu">
+    <div style="display: flex; flex-direction: column; gap: 1px;">
+      <span>Op. Dr. Mehtap Özkahraman</span>
+      <span>KBB Uzmanı · Yüz Estetiği</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Anasayfa</a></li>
+    <li><a href="index.html#hakkimizda">Hakkımızda</a></li>
+    <li><a href="index.html#hizmetler">Hizmetler</a></li>
+    <li><a href="index.html#yorumlar">Yorumlar</a></li>
+    <li><a href="index.html#instagram">Instagram</a></li>
+    <li><a href="blog.html" class="active">Blog</a></li>
+  </ul>
+  <a href="randevual.html" class="nav-cta">Randevu Al</a>
+  <button class="hamburger" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section id="blog-article">
+  <div class="article-layout">
+    <div class="article-main">
+      <div class="article-breadcrumb">
+        <a href="blog.html">Blog</a>
+        <span>/</span>
+        <span>Hasta Rehberi</span>
+      </div>
+
+      <div class="article-category reveal">Hasta Rehberi</div>
+      <h2 class="article-title reveal reveal-delay-1">Ameliyat Sonrası<br><em>Beslenme Rehberi</em></h2>
+      <div class="article-info reveal reveal-delay-2">
+        <span>Ocak 2025</span>
+        <div class="article-info-divider"></div>
+        <span>5 dk okuma</span>
+        <div class="article-info-divider"></div>
+        <span>Op. Dr. Mehtap Özkahraman</span>
+      </div>
+
+      <div class="article-hero-img reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&h=675&fit=crop" alt="Ameliyat Sonrası Beslenme">
+      </div>
+
+      <div class="article-body">
+        <p class="reveal">
+          Yüz estetiği operasyonlarından sonra doğru beslenmek, iyileşme sürecini hızlandırmak ve olası komplikasyonları önlemek için çok önemlidir. Op. Dr. Mehtap Özkahraman, hastalarına ameliyat sonrası beslenme konusunda ayrıntılı bilgi vermektedir.
+        </p>
+
+        <h3 class="reveal">İlk 48 Saat: Sıvı ve Yumuşak Gıdalar</h3>
+        <ul class="reveal">
+          <li>Su, bitki çayları, taze sıkılmış meyve suları</li>
+          <li>Çorbalar (özellikle tavuk ve sebze çorbası)</li>
+          <li>Süt ve yoğurt</li>
+          <li>Püre haline getirilmiş sebzeler (patates, kabak)</li>
+          <li>Muz ve elma püresi</li>
+        </ul>
+
+        <h3 class="reveal">Sonraki Haftalar: Yavaşça Katı Gıdalara Geçiş</h3>
+        <p class="reveal">
+          İlk haftadan sonra yavaşça daha katı gıdalara geçebilirsiniz, ancak çok sert veya acı besinlerden kaçının. Haşlanmış tavuk, balık, pilav ve yumuşak sebzeler iyi seçeneklerdir.
+        </p>
+
+        <blockquote class="reveal">
+          <p>"Beslenme, iyileşmenin en önemli parçalarından biridir. Vücudunuzu onarması için doğru besinleri vermelisiniz."</p>
+        </blockquote>
+
+        <h3 class="reveal">Kaçınmanız Gereken Besinler</h3>
+        <ul class="reveal">
+          <li>Çok sıcak veya çok soğuk besinler</li>
+          <li>Acı, baharatlı ve tuzlu yiyecekler</li>
+          <li>Sert ve çiğnenmesi gereken besinler (fındık, cips)</li>
+          <li>Alkol ve sigara</li>
+        </ul>
+
+        <p class="reveal">
+          Ameliyat sonrası beslenme hakkında daha fazla bilgi için, Nişantaşı kliniğimizde Op. Dr. Mehtap Özkahraman ile görüşebilirsiniz.
+        </p>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-block">
+        <h4 class="sidebar-title">Son Yazılar</h4>
+        <a href="rinoplasti-oncesi-ve-sonrasi.html" class="sidebar-link">
+          Rinoplasti Öncesi ve Sonrası
+          <span class="link-date">Haziran 2025</span>
+        </a>
+        <a href="blefaroplasti-kimlere-uygun.html" class="sidebar-link">
+          Blefaroplasti Kimlere Uygun?
+          <span class="link-date">Mayıs 2025</span>
+        </a>
+        <a href="botoks-mu-dolgu-mu.html" class="sidebar-link">
+          Botoks mu, Dolgu mu?
+          <span class="link-date">Nisan 2025</span>
+        </a>
+        <a href="revizyon-rinoplasti.html" class="sidebar-link">
+          Revizyon Rinoplasti: İkinci Şans
+          <span class="link-date">Mart 2025</span>
+        </a>
+      </div>
+
+      <div class="sidebar-block">
+        <h4 class="sidebar-title">Etiketler</h4>
+        <div class="sidebar-tags">
+          <a href="blog.html" class="sidebar-tag">Rinoplasti</a>
+          <a href="blog.html" class="sidebar-tag">Blefaroplasti</a>
+          <a href="blog.html" class="sidebar-tag">Otoplasti</a>
+          <a href="blog.html" class="sidebar-tag">Bişektomi</a>
+          <a href="blog.html" class="sidebar-tag">Botoks</a>
+          <a href="blog.html" class="sidebar-tag">Dolgu</a>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-cta-box">
+          <p>"Doğal güzelliğinizi bilimle şekillendirmeye hazır mısınız?"</p>
+          <a href="randevual.html" class="sidebar-cta-btn">Randevu Al</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.jpeg" alt="Op. Dr. Mehtap Özkahraman Logosu">
+        <div style="display: flex; flex-direction: column; gap: 1px;">
+          <span>Op. Dr. Mehtap Özkahraman</span>
+          <span>KBB Uzmanı · Yüz Estetiği</span>
+        </div>
+      </a>
+      <p>Nişantaşı kliniğimizde yüz estetiği ve KBB alanında Avrupa standartlarında uzman hizmet sunuyoruz.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hizmetler</h4>
+      <ul>
+        <li><a href="index.html#hizmetler">Rinoplasti</a></li>
+        <li><a href="index.html#hizmetler">Blefaroplasti</a></li>
+        <li><a href="index.html#hizmetler">Otoplasti</a></li>
+        <li><a href="index.html#hizmetler">Bişektomi</a></li>
+        <li><a href="index.html#hizmetler">Kaş Kaldırma</a></li>
+        <li><a href="index.html#hizmetler">Dolgu & Botoks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Klinik</h4>
+      <ul>
+        <li><a href="index.html#hakkimizda">Hakkımızda</a></li>
+        <li><a href="index.html#yorumlar">Yorumlar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="randevual.html">Randevu Al</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>İletişim</h4>
+      <ul>
+        <li><a href="#">Nişantaşı, İstanbul</a></li>
+        <li><a href="tel:+905525890349">Telefon</a></li>
+        <li><a href="https://instagram.com" target="_blank">Instagram</a></li>
+        <li><a href="https://share.google/fKfgEBIejc5dQY6xB" target="_blank">Google</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Op. Dr. Mehtap Özkahraman. Tüm hakları saklıdır.</p>
+    <p style="font-size:0.66rem;color:var(--text-muted);letter-spacing:0.1em;">NİŞANTAŞI · İSTANBUL</p>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background =
+      window.scrollY > 60 ? 'rgba(13,15,19,0.97)' : 'rgba(13,15,19,0.88)';
+  });
+
+  document.querySelector('.hamburger').addEventListener('click', () => {
+    const links = document.querySelector('.nav-links');
+    if(links.style.display === 'flex') {
+      links.style.display = ''; links.style.flexDirection = '';
+      links.style.position = ''; links.style.top = '';
+      links.style.left = ''; links.style.right = '';
+      links.style.background = ''; links.style.padding = '';
+      links.style.borderBottom = '';
+    } else {
+      Object.assign(links.style, {
+        display:'flex', flexDirection:'column',
+        position:'fixed', top:'76px', left:'0', right:'0',
+        background:'rgba(13,15,19,0.98)', padding:'32px 24px',
+        borderBottom:'1px solid rgba(201,168,130,0.15)'
+      });
+    }
+  });
+</script>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/905525890349" target="_blank" class="whatsapp-btn" aria-label="WhatsApp ile iletişime geçin">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.11.55 4.16 1.6 5.97L2 22l4.28-1.67c1.74.97 3.72 1.49 5.76 1.49 5.46 0 9.91-4.45 9.91-9.91 0-5.45-4.45-9.91-9.9-9.91h-.01zm0 1.81c4.47 0 8.1 3.64 8.1 8.1s-3.63 8.1-8.1 8.1c-1.75 0-3.4-.49-4.85-1.42l-.29-.17-2.98.9.94-2.89-.19-.31A8.013 8.013 0 013.93 11.9c0-4.46 3.63-8.1 8.1-8.1h.01zm4.71 6.42c-.08-.14-.3-.22-.6-.39-.3-.17-1.77-.87-2.05-.97-.27-.1-.48-.15-.68.14-.2.3-.76.95-.93 1.15-.17.19-.36.21-.67.07-.31-.14-1.3-.48-2.47-1.52-.91-.81-1.53-1.81-1.71-2.12-.18-.31-.02-.48.13-.63.14-.13.3-.35.45-.52.15-.17.2-.29.3-.48.1-.19.05-.35-.03-.49-.08-.14-.68-1.65-.93-2.25-.24-.58-.49-.5-.68-.51h-.59c-.2 0-.53.07-.81.37-.28.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.09c.15.21 2.17 3.32 5.26 4.61.74.31 1.32.49 1.77.63.75.23 1.43.2 1.97.12.6-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42z"/>
+  </svg>
+</a>
+</body>
+</html>
